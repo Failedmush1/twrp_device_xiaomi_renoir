@@ -6,6 +6,7 @@ on init
 on boot
     chmod 0755 /system/bin/remove-bootctrl-vintf.sh
     start remove-bootctrl-vintf
+    exec u:r:recovery:s0 -- /system/bin/blockdev --rereadpt /dev/block/mmcblk1
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
