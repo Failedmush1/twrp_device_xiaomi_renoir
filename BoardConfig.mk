@@ -82,6 +82,18 @@ BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilts/dtbo.img
 
 # Kernel modules
 NEED_KERNEL_MODULE_RECOVERY := true
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(DEVICE_PATH)/prebuilts/modules/*.ko)
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := \
+    xiaomi_touch.ko \
+    focaltech_touch.ko \
+    goodix_core.ko \
+    hwid.ko \
+    adsp_loader_dlkm.ko \
+    apr_dlkm.ko \
+    q6_notifier_dlkm.ko \
+    q6_pdr_dlkm.ko \
+    snd_event_dlkm.ko \
+    qti_battery_charger_main.ko
 
 # A/B
 AB_OTA_UPDATER := true
